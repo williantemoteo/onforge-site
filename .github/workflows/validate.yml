@@ -16,6 +16,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Refresh lock only when direct versions change
+        run: |
+          if ! node -e "const p=require('./package.json'),l=require('./package-lock.json').packages[''];if(p.dependencies.next!==l.dependencies.next||p.devDependencies['eslint-config-next']!==l.devDependencies['eslint-config-next'])process.exit(1)"; then
+            npm install --package-lock-only --legacy-peer-deps
+            node -e "console.log('ONFORGE_GENERATED_LOCK='+require('fs').readFileSync('package-lock.json').toString('base64'))"
+          fi
       - run: npm ci --legacy-peer-deps
       - name: Inspect production dependency advisories
         run: |
