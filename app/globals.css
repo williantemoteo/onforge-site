@@ -12,3 +12,36 @@
 
 /* OnForge palette: orange leads, lime is reserved for small accents. */
 .hero h1 span{color:var(--primary)}.brand svg{color:var(--primary)}.hero-notes svg,.flow-steps svg,.process-mark{color:#c9fc01}.service-tag{color:#ffb087}.chat-bubble.customer{color:#151515}.button-light{background:#f05002;border-color:#ff7533;color:#151515}.button-light:hover{background:#ff7533}.chat-choices button[aria-pressed=true]{border-color:#c9fc01;color:#fbfbfd}
+
+/* Light OnForge theme. Demo businesses retain their own visual identity. */
+:root{--bg:#fbfbfd;--surface:#ffffff;--line:#e3ddd7;--text:#26211d;--muted:#665e57;--primary:#f05002;--accent:#a53500;color-scheme:light}
+.site-header{background:#fbfbfdf2;border-bottom-color:#e6e0da}
+.nav-links>a:not(.button){color:#51473f}.nav-links>a:hover{color:#a53500}.brand-dev{color:#ac3700}
+.hero h1 span{color:#d64300}.hero-description{color:#665e57}.text-link{color:#a53500;text-decoration-color:#d39a7c}
+.hero-notes{color:#665e57}.hero-notes svg{color:#697b00}
+.button-outline{border-color:#d8a98d;color:#a53500}.button-outline:hover{background:#fff0e6}
+.eyebrow{color:#a53500}.visual-orbit{background:radial-gradient(ellipse at center,#f0500215,transparent 70%)}
+.floating-message{background:#fff;border-color:#ead0bb;box-shadow:0 12px 35px #4a251014;color:#32251d}
+.floating-icon{background:#fff0e5;color:#a53500}.floating-message div>span{color:#695c52}.visual-caption{color:#746357}
+.principles{background:#f3f1ed;border-color:#e3ddd7}.principles>.container{color:#51483f}
+.principles span+span:before{color:#6d7b00}
+.section-heading h2 span,.automation-copy h3 span{color:#77685d}
+.service-card{border-color:#e3ddd7;box-shadow:0 7px 25px #38241405}.service-tag{color:#a53500}
+.section-note{color:#70645b}.portfolio{background:#f5f2ee;border-color:#e3ddd7}
+.portfolio-card{background:#fff;border-color:#dfd3c7}.portfolio-copy h3,.automation-copy h3{color:#29211c}
+.badge{background:#fff0e6;border-color:#e8c5ac;color:#943300}
+.check-list li{color:#5e5147}.flow-steps li{border-color:#dfd4ca;color:#514438}.flow-steps svg{color:#697b00}
+.chat-demo{background:#fff;border-color:#decebf;box-shadow:0 10px 35px #4c2e1210}
+.chat-header{background:#fff1e6;border-color:#e5d2bf;color:#30241b}.chat-header div>span{color:#725d4a}
+.chat-avatar{background:#ffd9bd;color:#9d3600}.chat-bubble.customer{background:#f05002;color:#151515}
+.chat-bubble.business{background:#f1eee8;color:#3c3025}
+.chat-choices button{background:#fffaf4;color:#984000;border-color:#d6b592}
+.chat-choices button:hover,.chat-choices button[aria-pressed=true]{background:#edf5c8;color:#344100;border-color:#7a8f19}
+.chat-bottom{background:#faf8f5;border-color:#e5ddd2;color:#716150}.chat-bottom button{color:#993900}
+.process-grid article{border-color:#d8cbbb}.process-mark{border-color:#718400;background:#c9fc01}
+.about-strip{background:linear-gradient(120deg,#fff2e6,#fff);border-color:#e6d6c6}.about-strip>svg{color:#f05002}
+.contact-panel{background:radial-gradient(ellipse at 50% 120%,#ffd4ad,transparent 85%),#fff2e7;border-color:#efc8a7;color:#2d2117}
+.contact-panel .eyebrow{color:#9d3400}.contact-panel>p:not(.eyebrow){color:#69503d}.contact-phone{color:#6c4e37}
+.site-footer p,.site-footer>a:last-child{color:#706153}
+.demo-notice{background:#fff0e5;color:#6f2c09}
+@media(max-width:760px){.nav-links{background:#fffdfb;border-color:#e7d6c8}.principles span:before,.principles span+span:before{color:#6d7b00}}
