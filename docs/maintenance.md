@@ -1,6 +1,6 @@
 # OnForge.dev — operação e manutenção
 
-O projeto usa o mesmo Next.js App Router, TypeScript e Tailwind. O conteúdo principal é renderizado no servidor; somente navegação móvel e simulação de atendimento precisam de JavaScript no cliente. Framer Motion continua disponível no projeto, mas o conteúdo não depende de animações para aparecer. Não foram adicionados serviços pagos.
+O projeto usa Next.js 16.4.6 com App Router, TypeScript e Tailwind. O conteúdo principal é renderizado no servidor; somente navegação móvel e simulação de atendimento precisam de JavaScript no cliente. Framer Motion continua disponível no projeto, mas o conteúdo não depende de animações para aparecer. Não foram adicionados serviços pagos.
 
 ## Contato e conteúdo
 
