@@ -47,3 +47,5 @@
 @media(max-width:760px){.nav-links{background:#fffdfb;border-color:#e7d6c8}.principles span:before,.principles span+span:before{color:#6d7b00}}
 
 .nav-links>.button:hover{color:#151515}.barber-page .eyebrow{color:#d9b885}.barber-page .check-list li{color:#d4c9b7}
+
+a:focus-visible,button:focus-visible{outline-color:#f05002}
