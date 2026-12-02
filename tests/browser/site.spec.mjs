@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-test('home is readable, responsive and leads to WhatsApp', async ({ page }) => {
+test('home is readable, responsive and leads to WhatsApp', async ({ page }, testInfo) => {
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Sites e automações de atendimento para pequenos negócios.');
@@ -17,6 +17,8 @@ test('home is readable, responsive and leads to WhatsApp', async ({ page }) => {
   }
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   expect(errors).toEqual([]);
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  console.log('ONFORGE_QA_IMAGE_' + testInfo.project.name + '=' + (await page.screenshot({ type: 'jpeg', quality: 65 })).toString('base64'));
 });
 test('navigation and barber project are usable', async ({ page, isMobile }) => {
   await page.goto('/');
