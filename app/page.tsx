@@ -6,9 +6,9 @@ import { ForgeMark } from './components/brand';
 import { AutomationDemo } from './components/automation-demo';
 import { INSTAGRAM_URL, whatsappLink } from './lib/contact';
 const services = [
-  { icon: Globe2, title: 'Sites para apresentar seu negócio', text: 'Seus serviços, seu espaço e as informações que o cliente precisa, reunidos em um endereço fácil de compartilhar.', image: '/images/smart-sites.jpg', alt: 'Ilustração de interfaces digitais para apresentação de negócios', tag: 'Presença digital' },
-  { icon: MonitorSmartphone, title: 'Landing pages para uma oferta clara', text: 'Uma página focada em apresentar seu serviço ou campanha e levar o visitante para uma conversa no WhatsApp.', image: '/images/hero-forge.jpg', alt: 'Ilustração tecnológica da criação de uma experiência digital', tag: 'Do interesse ao contato' },
-  { icon: Workflow, title: 'Atendimento com menos repetição', text: 'Podemos estudar um fluxo para responder dúvidas frequentes, organizar o primeiro contato e encaminhar para sua equipe.', image: '/images/n8n-automation.jpg', alt: 'Ilustração de etapas conectadas em um fluxo de automação', tag: 'Automação sob avaliação' },
+  { icon: Globe2, title: 'Sites para apresentar seu negócio', text: 'Seus serviços, seu espaço e as informações que o cliente precisa, reunidos em um endereço fácil de compartilhar.', image: '/images/site-negocio.jpg', alt: 'Tablet com apresentação digital em um balcão de barbearia — imagem ilustrativa', tag: 'Presença digital' },
+  { icon: MonitorSmartphone, title: 'Landing pages para uma oferta clara', text: 'Uma página focada em apresentar seu serviço ou campanha e levar o visitante para uma conversa no WhatsApp.', image: '/images/landing-produto.jpg', alt: 'Página de produto em um notebook ao lado de peças de cerâmica — imagem ilustrativa', tag: 'Do interesse ao contato' },
+  { icon: Workflow, title: 'Atendimento com menos repetição', text: 'Podemos estudar um fluxo para responder dúvidas frequentes, organizar o primeiro contato e encaminhar para sua equipe.', image: '/images/atendimento-negocio.jpg', alt: 'Celular com conversa de exemplo em uma recepção organizada — imagem ilustrativa', tag: 'Automação sob avaliação' },
 ];
 function WhatsAppButton({ final = false }: { final?: boolean }) {
   return <a className={`button ${final ? 'button-light' : ''}`} href={whatsappLink()} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} aria-hidden="true" />Pedir orçamento pelo WhatsApp</a>;

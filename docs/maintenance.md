@@ -13,7 +13,9 @@ O projeto usa Next.js 16.4.6 com App Router, TypeScript e Tailwind. O conteúdo 
 
 ## Ativos
 
-As imagens originais foram redimensionadas para até 1200 px de largura e convertidas em JPEG qualidade 83. Novas versões somam aproximadamente 400 KB, contra 23,3 MB dos PNGs. `next/image` gera variantes para celular, com lazy loading. A imagem antiga permanece recuperável pelo histórico Git.
+Paleta da OnForge.dev: laranja `#F05002` como principal, branco `#FBFBFD` e verde-lima `#C9FC01` em detalhes. Os botões laranja usam texto escuro para contraste. A demonstração de barbearia mantém sua identidade fictícia própria em tons quentes e dourado.
+
+As três novas imagens de negócios são ilustrações fotográficas geradas por IA, sem clientes reais ou resultados atribuídos: `site-negocio.jpg`, `landing-produto.jpg` e `atendimento-negocio.jpg`. Foram redimensionadas para 1200 px de largura, em JPEG qualidade 83, e somam aproximadamente 369 KB. `next/image` gera variantes responsivas e usa lazy loading. Os antigos PNGs (23,3 MB) e JPEGs tecnológicos permanecem recuperáveis pelo histórico Git.
 
 O símbolo vetorial de bigorna, chama e circuitos em `app/components/brand.tsx` é provisório. Substituir pelo ativo de marca original sem letras quando disponibilizado como arquivo local acessível. O vídeo não está no repositório; a página usa a demonstração interativa para evitar expor um vídeo sem validação.
 
