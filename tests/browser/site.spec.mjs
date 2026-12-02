@@ -19,32 +19,26 @@ test('home is readable, responsive and leads to WhatsApp', async ({ page }) => {
   expect(errors).toEqual([]);
   await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
 });
-test('navigation and barber project are usable', async ({ page, isMobile }) => {
+test('navigation is usable and the mobile menu is opaque', async ({ page, isMobile }) => {
   await page.goto('/');
-  if (isMobile) { await page.getByRole('button', { name: 'Abrir menu' }).click(); await expect(page.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true'); }
-  await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Demonstrações', exact: true }).click();
-  await expect(page).toHaveURL(/#projetos$/);
+  if (isMobile) {
+    await page.getByRole('button', { name: 'Abrir menu' }).click();
+    await expect(page.getByRole('button', { name: 'Fechar menu' })).toHaveAttribute('aria-expanded', 'true');
+    expect(await page.locator('#main-navigation').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+    expect(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
+  }
+  await page.getByRole('navigation', { name: 'Navegação principal' }).getByRole('link', { name: 'Soluções', exact: true }).click();
+  await expect(page).toHaveURL(/#servicos$/);
   if (isMobile) await expect(page.getByRole('button', { name: 'Abrir menu' })).toHaveAttribute('aria-expanded', 'false');
-  await page.getByRole('link', { name: 'Abrir demonstração da barbearia', exact: true }).click();
-  await expect(page).toHaveURL(/demonstracoes\/barbearia$/);
-  await expect(page.getByText('Projeto demonstrativo da OnForge.dev · Negócio fictício')).toBeVisible();
-  await page.getByRole('link', { name: 'Conhecer os serviços' }).click();
-  await expect(page).toHaveURL(/#barber-services$/);
-  const contact = page.getByRole('link', { name: 'Falar com a OnForge pelo WhatsApp' });
-  const url = new URL(await contact.getAttribute('href')); expect(url.pathname).toBe('/5579999772429'); expect(url.searchParams.get('text')).toContain('demonstração');
+  await page.getByRole('link', { name: 'Conhecer as soluções' }).click();
+  await expect(page).toHaveURL(/#servicos$/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  await page.getByRole('link', { name: 'Voltar ao portfólio' }).click(); await expect(page).toHaveURL(/\/#projetos$/);
 });
-test('automation demo handles choices, human handoff and reset without sending', async ({ page }) => {
-  let posts = 0; page.on('request', req => { if (req.method() === 'POST') posts++; });
+test('commercial page is compact and no longer contains demonstrations', async ({ page, request }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: 'Consultar horários', exact: true }).click();
-  await expect(page.locator('.chat-messages')).toContainText('Uma pessoa da equipe confirma a disponibilidade');
-  await page.getByRole('button', { name: 'Falar com uma pessoa', exact: true }).click();
-  await expect(page.locator('.chat-messages')).toContainText('encaminhada para a equipe');
-  await page.getByRole('button', { name: 'Reiniciar demonstração' }).click();
-  await expect(page.locator('.chat-bubble')).toHaveCount(2);
-  await page.getByRole('button', { name: 'Ver serviços', exact: true }).click();
-  await expect(page.locator('.chat-messages')).toContainText('corte, barba e corte + barba');
-  expect(posts).toBe(0);
+  await expect(page.locator('main > section')).toHaveCount(4);
+  await expect(page.getByRole('link', { name: /demonstração/i })).toHaveCount(0);
+  await expect(page.locator('.chat-demo')).toHaveCount(0);
+  const response = await request.get('/demonstracoes/barbearia');
+  expect(response.status()).toBe(404);
 });
