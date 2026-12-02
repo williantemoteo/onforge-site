@@ -1,4 +1,10 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# OnForge.dev — apresentação comercial e demonstrações
+
+Site de apresentação da OnForge.dev, de Aracaju/SE, com contato principal pelo WhatsApp, landing page demonstrativa de barbearia e simulação interativa de atendimento.
+
+Veja [operação e manutenção](docs/maintenance.md) para conteúdo, ativos, testes e publicação no projeto Vercel existente.
+
+O projeto usa [Next.js](https://nextjs.org), TypeScript e Tailwind CSS.
 
 ## Getting Started
 

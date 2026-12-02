@@ -1,0 +1,3 @@
+export function ForgeMark({ className = '' }: { className?: string }) {
+  return <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M34 4c3 10-8 12-4 20-10-3-10-13-5-18-1 8 4 7 9-2Z" fill="currentColor" /><path d="M13 27h43l-7 10H37v8l9 7H19l9-7V35H17L7 29l6-2Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" /><path d="M11 18h8l5 5M48 16h-6l-4 7M10 45h8l5-5M49 43h7M32 53v6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="9" cy="18" r="2.5" fill="currentColor" /><circle cx="50" cy="16" r="2.5" fill="currentColor" /><circle cx="8" cy="45" r="2.5" fill="currentColor" /><circle cx="58" cy="43" r="2.5" fill="currentColor" /></svg>;
+}
