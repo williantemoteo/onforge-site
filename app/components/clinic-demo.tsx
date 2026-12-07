@@ -20,9 +20,9 @@ export function ClinicDemo() {
   const [error, setError] = useState('');
 
   useEffect(() => { bottom.current?.scrollIntoView({ block: 'nearest' }); }, [messages, busy, error]);
-  useEffect(() => () => abort.current?.abort(), []);
+  useEffect(() => () => { abort.current?.abort(); document.body.style.overflow = ''; }, []);
 
-  function open() { dialog.current?.showModal(); input.current?.focus(); }
+  function open() { document.body.style.overflow = 'hidden'; dialog.current?.showModal(); input.current?.focus(); }
   function close() { dialog.current?.close(); launcher.current?.focus(); }
 
   async function send(event: FormEvent<HTMLFormElement>) {
@@ -47,7 +47,7 @@ export function ClinicDemo() {
 
   return <>
     <button ref={launcher} className="button clinic-launch" onClick={open} aria-haspopup="dialog"><MessageCircle size={19} aria-hidden="true" />Testar demonstração</button>
-    <dialog ref={dialog} className="clinic-dialog" aria-labelledby="clinic-title" aria-describedby="clinic-notice" onClick={event => { if (event.target === dialog.current) close(); }} onClose={() => launcher.current?.focus()}>
+    <dialog ref={dialog} className="clinic-dialog" aria-labelledby="clinic-title" aria-describedby="clinic-notice" onClick={event => { if (event.target === dialog.current) close(); }} onClose={() => { document.body.style.overflow = ''; launcher.current?.focus(); }}>
       <div className="clinic-shell">
         <header className="clinic-header"><div><span className="clinic-label">DEMONSTRAÇÃO · CLÍNICA FICTÍCIA</span><h2 id="clinic-title">Clínica Aurora</h2></div><button type="button" onClick={close} aria-label="Fechar demonstração"><X size={22} /></button></header>
         <p className="clinic-notice" id="clinic-notice">Use dados fictícios. Processado por n8n e OpenAI. Sem orientação clínica ou agendamento real.</p>
