@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { POST } from '../app/api/demo/clinica/route.ts';
 
 const workflow = JSON.parse(readFileSync(new URL('../docs/n8n/clinica-aurora.exportado.json', import.meta.url), 'utf8'));
-const run = (name, data, quota = {}) => vm.runInNewContext(`(function(){${workflow.nodes.find(n => n.name === name).parameters.jsCode}})()`, { $input: { first: () => ({ json: data }) }, $getWorkflowStaticData: () => quota })[0].json;
+const run = (name, data, quota = {}, now = Date.parse('2026-12-07T12:00:00Z')) => vm.runInNewContext(`(function(){${workflow.nodes.find(n => n.name === name).parameters.jsCode}})()`, { $input: { first: () => ({ json: data }) }, $getWorkflowStaticData: () => quota, Date: class extends Date { static now() { return now; } } })[0].json;
 test('n8n guards empty, oversized, clinical and personal-data messages before AI', () => {
   for (const chatInput of ['', ' '.repeat(5), 'a'.repeat(601), 'Qual medicamento para febre?', 'Meu CPF é 000.000.000-00', 'ficticio@example.com']) assert.equal(run('Validar mensagem', { chatInput }).allowed, false);
   assert.equal(run('Validar mensagem', { chatInput: 'Qual horário fictício?' }).allowed, true);
@@ -20,6 +20,7 @@ test('workflow stops model requests once the shared test counter is exhausted', 
   assert.equal(quota.demoCalls, 50);
   const blocked = run('Validar mensagem', { chatInput: 'Horários fictícios?' }, quota);
   assert.equal(blocked.allowed, false); assert.match(blocked.output, /limite de teste/);
+  assert.equal(run('Validar mensagem', { chatInput: 'Horários?' }, {}, Date.parse('2026-12-14T03:00:00Z')).allowed, false);
 });
 test('model error or malformed output returns a safe unavailable response', () => {
   for (const input of [{ error: 'credential missing' }, { output: '' }, { output: {} }, { output: 'a'.repeat(2001) }]) {
@@ -35,6 +36,8 @@ test('site fails closed with no upstream calls while AI is disabled', async () =
 });
 test('authenticated transport sends only a fictitious message and pseudonymous session, and handles failures', async () => {
   const originalFetch = globalThis.fetch;
+  const originalNow = Date.now;
+  Date.now = () => Date.parse('2026-12-07T12:00:00Z');
   const keys = ['N8N_DEMO_ENABLED', 'N8N_DEMO_URL', 'N8N_DEMO_USERNAME', 'N8N_DEMO_PASSWORD'];
   const previous = keys.map(key => process.env[key]);
   Object.assign(process.env, { N8N_DEMO_ENABLED: 'true', N8N_DEMO_URL: 'https://onforge.app.n8n.cloud/webhook/00000000-0000-4000-8000-000000000000/chat', N8N_DEMO_USERNAME: 'test-user', N8N_DEMO_PASSWORD: 'fake-test-value' });
@@ -49,7 +52,7 @@ test('authenticated transport sends only a fictitious message and pseudonymous s
     globalThis.fetch = async () => new Response('not json'); assert.equal((await POST(request(payload(), { 'x-vercel-forwarded-for': '192.0.2.3' }))).status, 503);
     globalThis.fetch = async () => { throw new Error('timeout'); }; assert.equal((await POST(request(payload(), { 'x-vercel-forwarded-for': '192.0.2.4' }))).status, 503);
     process.env.N8N_DEMO_URL = 'https://other.example/chat'; let called = false; globalThis.fetch = async () => { called = true; }; assert.equal((await POST(request(payload()))).status, 503); assert.equal(called, false);
-  } finally { globalThis.fetch = originalFetch; keys.forEach((key, i) => { if (previous[i] === undefined) delete process.env[key]; else process.env[key] = previous[i]; }); }
+  } finally { globalThis.fetch = originalFetch; Date.now = originalNow; keys.forEach((key, i) => { if (previous[i] === undefined) delete process.env[key]; else process.env[key] = previous[i]; }); }
 });
 test('site rejects foreign origins, invalid payloads and streamed oversized bodies', async () => {
   assert.equal((await POST(request('{}', { origin: 'https://other.example' }))).status, 403);
