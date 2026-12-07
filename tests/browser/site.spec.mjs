@@ -34,11 +34,14 @@ test('navigation is usable and the mobile menu is opaque', async ({ page, isMobi
   await expect(page).toHaveURL(/#servicos$/);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
-test('commercial page is compact and no longer contains demonstrations', async ({ page, request }) => {
+test('commercial page stays compact and opens the fictitious clinic demo', async ({ page, request }) => {
   await page.goto('/');
   await expect(page.locator('main > section')).toHaveCount(4);
   await expect(page.getByRole('link', { name: /demonstração/i })).toHaveCount(0);
   await expect(page.locator('.chat-demo')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Testar demonstração' }).click();
+  await expect(page.getByRole('dialog', { name: 'Clínica Aurora' })).toBeVisible();
+  await expect(page.getByRole('dialog')).toContainText('Use dados fictícios');
   const response = await request.get('/demonstracoes/barbearia');
   expect(response.status()).toBe(404);
 });
